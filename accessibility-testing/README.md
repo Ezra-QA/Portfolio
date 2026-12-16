@@ -1,6 +1,6 @@
 # Accessibility Testing — axe-core + Playwright + Manual Audit
 
-[![Accessibility](https://github.com/Ezra7779/Portfolio/actions/workflows/accessibility-testing.yml/badge.svg)](https://github.com/Ezra7779/Portfolio/actions/workflows/accessibility-testing.yml)
+[![Accessibility](https://github.com/Ezra-QA/Portfolio/actions/workflows/accessibility-testing.yml/badge.svg)](https://github.com/Ezra-QA/Portfolio/actions/workflows/accessibility-testing.yml)
 
 An accessibility audit of 10 pages across two public demo sites,
 [saucedemo.com](https://www.saucedemo.com) and [the-internet](https://the-internet.herokuapp.com), against

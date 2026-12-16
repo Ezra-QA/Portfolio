@@ -1,6 +1,6 @@
 # Performance Testing — k6
 
-[![Performance](https://github.com/Ezra7779/Portfolio/actions/workflows/performance-testing.yml/badge.svg)](https://github.com/Ezra7779/Portfolio/actions/workflows/performance-testing.yml)
+[![Performance](https://github.com/Ezra-QA/Portfolio/actions/workflows/performance-testing.yml/badge.svg)](https://github.com/Ezra-QA/Portfolio/actions/workflows/performance-testing.yml)
 
 Smoke, load and spike tests for [restful-booker](https://restful-booker.herokuapp.com), a **shared public
 practice API**, written in JavaScript for [Grafana k6](https://grafana.com/docs/k6/latest/).

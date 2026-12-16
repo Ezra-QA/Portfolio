@@ -33,12 +33,12 @@ This repository collects sample projects that show how I approach quality across
 
 ## CI Status
 
-[![UI Automation](https://github.com/Ezra7779/Portfolio/actions/workflows/ui-automation-playwright.yml/badge.svg)](https://github.com/Ezra7779/Portfolio/actions/workflows/ui-automation-playwright.yml)
-[![API Tests](https://github.com/Ezra7779/Portfolio/actions/workflows/api-testing.yml/badge.svg)](https://github.com/Ezra7779/Portfolio/actions/workflows/api-testing.yml)
-[![Accessibility](https://github.com/Ezra7779/Portfolio/actions/workflows/accessibility-testing.yml/badge.svg)](https://github.com/Ezra7779/Portfolio/actions/workflows/accessibility-testing.yml)
-[![Performance](https://github.com/Ezra7779/Portfolio/actions/workflows/performance-testing.yml/badge.svg)](https://github.com/Ezra7779/Portfolio/actions/workflows/performance-testing.yml) _(manual runs only)_
+[![UI Automation](https://github.com/Ezra-QA/Portfolio/actions/workflows/ui-automation-playwright.yml/badge.svg)](https://github.com/Ezra-QA/Portfolio/actions/workflows/ui-automation-playwright.yml)
+[![API Tests](https://github.com/Ezra-QA/Portfolio/actions/workflows/api-testing.yml/badge.svg)](https://github.com/Ezra-QA/Portfolio/actions/workflows/api-testing.yml)
+[![Accessibility](https://github.com/Ezra-QA/Portfolio/actions/workflows/accessibility-testing.yml/badge.svg)](https://github.com/Ezra-QA/Portfolio/actions/workflows/accessibility-testing.yml)
+[![Performance](https://github.com/Ezra-QA/Portfolio/actions/workflows/performance-testing.yml/badge.svg)](https://github.com/Ezra-QA/Portfolio/actions/workflows/performance-testing.yml) _(manual runs only)_
 
-📊 **Live Playwright report:** https://ezra7779.github.io/Portfolio/
+📊 **Live Playwright report:** https://ezra-qa.github.io/Portfolio/
 
 ## Contact
 

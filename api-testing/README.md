@@ -1,6 +1,6 @@
 # API Testing — Playwright APIRequestContext + TypeScript
 
-[![API Tests](https://github.com/Ezra7779/Portfolio/actions/workflows/api-testing.yml/badge.svg)](https://github.com/Ezra7779/Portfolio/actions/workflows/api-testing.yml)
+[![API Tests](https://github.com/Ezra-QA/Portfolio/actions/workflows/api-testing.yml/badge.svg)](https://github.com/Ezra-QA/Portfolio/actions/workflows/api-testing.yml)
 
 API test suite for [restful-booker](https://restful-booker.herokuapp.com/apidoc/index.html), a public practice API.
 It uses Playwright's `APIRequestContext` with typed clients, ajv schema validation and Faker-generated data.

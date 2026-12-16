@@ -1,12 +1,12 @@
 # UI Automation — Playwright + TypeScript
 
-[![UI Automation](https://github.com/Ezra7779/Portfolio/actions/workflows/ui-automation-playwright.yml/badge.svg)](https://github.com/Ezra7779/Portfolio/actions/workflows/ui-automation-playwright.yml)
+[![UI Automation](https://github.com/Ezra-QA/Portfolio/actions/workflows/ui-automation-playwright.yml/badge.svg)](https://github.com/Ezra-QA/Portfolio/actions/workflows/ui-automation-playwright.yml)
 
 End-to-end UI test framework for [saucedemo.com](https://www.saucedemo.com), a public demo e-commerce site.
 It shows how I structure a maintainable Playwright suite: page objects, typed fixtures, data-driven tests,
 cross-browser runs, rich reporting and CI.
 
-**Live HTML report:** https://ezra7779.github.io/Portfolio/ (published from `main` by CI)
+**Live HTML report:** https://ezra-qa.github.io/Portfolio/ (published from `main` by CI)
 
 ## Highlights
 

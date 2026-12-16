@@ -7,7 +7,7 @@ export const PASSWORD = __ENV.API_PASSWORD || 'password123';
 export const HEADERS = {
   'Content-Type': 'application/json',
   Accept: 'application/json',
-  'User-Agent': 'k6-qa-portfolio-perf-test (+https://github.com/Ezra7779/Portfolio)',
+  'User-Agent': 'k6-qa-portfolio-perf-test (+https://github.com/Ezra-QA/Portfolio)',
 };
 
 export const ENDPOINTS = [
