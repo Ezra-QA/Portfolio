@@ -1,6 +1,6 @@
 # QA Engineering Portfolio
 
-Hi, I'm **&lt;Your Name&gt;**, a QA Engineer with **6 years of experience** in manual and automated testing.
+Hi, I'm **Ezra**, a QA Lead Engineer with **6 years of experience** in manual and automated testing.
 I plan tests, build automation and sign off releases.
 
 This repository collects sample projects that show how I approach quality across UI, API, accessibility, performance and security.
@@ -42,8 +42,8 @@ This repository collects sample projects that show how I approach quality across
 
 ## Contact
 
-- **LinkedIn:** [&lt;your-linkedin-profile&gt;](https://www.linkedin.com/in/<your-linkedin-handle>)
-- **Email:** &lt;your.email@example.com&gt;
+- **LinkedIn:** [Ezra Sastry Musali](https://www.linkedin.com/in/ezra-280b15245)
+- **Email:** &lt;ezra.sastry.musali@gmail.com&gt;
 
 ## License
 
