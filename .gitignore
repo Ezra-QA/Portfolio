@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Test reports & artifacts
+playwright-report/
+test-results/
+blob-report/
+**/playwright/.cache/
+**/playwright/.auth/
+allure-results/
+allure-report/
+coverage/
+reports/
+junit*.xml
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# k6 run output (sample results are committed in performance-testing/sample-results/)
+performance-testing/results/

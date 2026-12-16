@@ -1,0 +1,72 @@
+ID,Module,Title,Preconditions,Steps,Expected Result,Priority,Type,Requirement,Result,Defect
+TC-001,Login,Valid login with standard_user,"On login page, logged out","1. Enter username ""standard_user""
+2. Enter password ""secret_sauce""
+3. Click Login",Products page (/inventory.html) is shown with 6 products,P1,Functional,REQ-01,Pass,
+TC-002,Login,Locked-out user cannot log in,"On login page, logged out","1. Enter ""locked_out_user"" / ""secret_sauce""
+2. Click Login","Error ""Epic sadface: Sorry, this user has been locked out."" User stays on login page",P1,Negative,REQ-01,Pass,
+TC-003,Login,Wrong password is rejected,"On login page, logged out","1. Enter ""standard_user"" / ""wrong_password""
+2. Click Login","Error ""Epic sadface: Username and password do not match any user in this service""",P1,Negative,REQ-01,Pass,
+TC-004,Login,Empty username shows required error,"On login page, logged out","1. Leave username empty
+2. Enter ""secret_sauce""
+3. Click Login","Error ""Epic sadface: Username is required""",P2,Negative,REQ-01,Pass,
+TC-005,Login,Empty password shows required error,"On login page, logged out","1. Enter ""standard_user""
+2. Leave password empty
+3. Click Login","Error ""Epic sadface: Password is required""",P2,Negative,REQ-01,Pass,
+TC-006,Login,Error message can be dismissed,"On login page, logged out","1. Click Login with empty fields
+2. Click the X on the error",Error message is hidden,P3,UI,REQ-01,Pass,
+TC-007,Login,Internal pages are blocked when logged out,Logged out (no session cookie),"1. Open /inventory.html directly
+2. Open /checkout-step-two.html directly","Login page is shown with ""You can only access '<page>' when you are logged in.""",P1,Security,REQ-02,Pass,
+TC-008,Login,Login completes within 3 seconds (performance_glitch_user),"On login page, logged out","1. Enter ""performance_glitch_user"" / ""secret_sauce""
+2. Click Login
+3. Time until the product list is shown",Product list shown within 3 s (standard_user: ~0.1 s),P3,Performance,REQ-01,Fail,BUG-008
+TC-009,Inventory,Product list shows 6 products with full details,Logged in as standard_user,1. Review the product list,"6 products, each with image, name, description, price and ""Add to cart""",P1,Functional,REQ-03,Pass,
+TC-010,Inventory,Product images load (problem_user),Logged in as problem_user,1. Review the product images,Each product shows its own photo,P2,UI,REQ-03,Fail,BUG-007
+TC-011,Inventory,Prices are consistent across users (visual_user),Logged in as visual_user,"1. Note the prices
+2. Log out and log in again
+3. Compare with standard_user prices","Prices match the catalogue ($29.99, $9.99, $15.99, $49.99, $7.99, $15.99) and do not change",P2,UI,REQ-03,Fail,BUG-009
+TC-012,Inventory,Sort by Name (Z to A),Logged in as standard_user,"1. Select ""Name (Z to A)"" in the sort dropdown",Products are listed in reverse alphabetical order,P2,Functional,REQ-04,Pass,
+TC-013,Inventory,Sort by Price (low to high),Logged in as standard_user,"1. Select ""Price (low to high)""",Products are listed from $7.99 to $49.99,P2,Functional,REQ-04,Pass,
+TC-014,Inventory,Sort by Price (high to low),Logged in as standard_user,"1. Select ""Price (high to low)""",Products are listed from $49.99 to $7.99,P2,Functional,REQ-04,Pass,
+TC-015,Inventory,Sorting works for problem_user,Logged in as problem_user,"1. Select ""Name (Z to A)""
+2. Select ""Price (low to high)""",List is re-ordered each time,P2,Functional,REQ-04,Fail,BUG-005
+TC-016,Inventory,Sorting works for error_user,Logged in as error_user,"1. Select ""Name (Z to A)""",List is re-ordered; no error,P2,Functional,REQ-04,Fail,BUG-005
+TC-017,Inventory,Add a product to the cart from the list,Logged in as standard_user,"1. Click ""Add to cart"" on Sauce Labs Backpack","Button changes to ""Remove""; cart badge shows 1",P1,Functional,REQ-06,Pass,
+TC-018,Inventory,Remove a product from the list,Logged in as standard_user; Backpack in cart,"1. Click ""Remove"" on Sauce Labs Backpack","Button changes to ""Add to cart""; cart badge disappears",P1,Functional,REQ-06,Pass,
+TC-019,Inventory,"Add and remove every product (problem_user, error_user)",Logged in as problem_user (repeat with error_user),"1. Click ""Add to cart"" on all 6 products
+2. Click ""Remove"" on Backpack and Bike Light",All 6 are added (badge 6); both removals work,P1,Functional,REQ-06,Fail,BUG-003
+TC-020,Product detail,Product title opens the matching detail page,Logged in as standard_user,1. Click each product title in turn,Detail page shows the same product that was clicked,P1,Functional,REQ-05,Pass,
+TC-021,Product detail,Product title opens the matching detail page (problem_user),Logged in as problem_user,1. Click each product title in turn,Detail page shows the same product that was clicked,P1,Functional,REQ-05,Fail,BUG-004
+TC-022,Product detail,Add to cart from the detail page,Logged in as standard_user,"1. Open Sauce Labs Backpack
+2. Click ""Add to cart""","Button changes to ""Remove""; badge shows 1",P2,Functional,REQ-06,Pass,
+TC-023,Product detail,Back to products keeps cart state,Logged in as standard_user; Backpack added on detail page,"1. Click ""Back to products""","Product list is shown; Backpack button shows ""Remove""",P3,Functional,REQ-05,Pass,
+TC-024,Cart,Cart lists the added products,Logged in as standard_user; Backpack and Bike Light added,1. Click the cart icon,Cart shows both products with quantity 1 and correct prices,P1,Functional,REQ-07,Pass,
+TC-025,Cart,Remove a product from the cart page,Logged in as standard_user; 2 products in cart,"1. Open cart
+2. Click ""Remove"" on Backpack",Backpack is removed; Bike Light remains; badge shows 1,P1,Functional,REQ-07,Pass,
+TC-026,Cart,Continue shopping returns to the product list,Logged in as standard_user; 1 product in cart,"1. Open cart
+2. Click ""Continue Shopping""",Product list is shown; badge still shows 1,P3,Functional,REQ-07,Pass,
+TC-027,Cart,Cart persists after page reload,Logged in as standard_user; 1 product in cart,1. Reload the page,Badge still shows 1,P2,Functional,REQ-07,Pass,
+TC-028,Cart,Cart can be opened with the keyboard only,Logged in as standard_user,"1. Press Tab from the menu button
+2. Press Enter on the cart icon",Cart icon receives focus and Enter opens the cart,P2,Accessibility,REQ-12,Fail,BUG-011
+TC-029,Checkout: information,Missing first name is rejected,Logged in as standard_user; on checkout information page,"1. Fill last name and postal code only
+2. Click Continue","Error ""Error: First Name is required""; user stays on the page",P1,Negative,REQ-08,Pass,
+TC-030,Checkout: information,Missing last name is rejected,Logged in as standard_user; on checkout information page,"1. Fill first name and postal code only
+2. Click Continue","Error ""Error: Last Name is required""",P1,Negative,REQ-08,Pass,
+TC-031,Checkout: information,Missing postal code is rejected,Logged in as standard_user; on checkout information page,"1. Fill first and last name only
+2. Click Continue","Error ""Error: Postal Code is required""",P1,Negative,REQ-08,Pass,
+TC-032,Checkout: information,Customer details can be entered (problem_user),Logged in as problem_user; on checkout information page,"1. Type ""Jane"" in First Name
+2. Type ""Tester"" in Last Name
+3. Type ""10001"" in Postal Code
+4. Click Continue",Fields show Jane / Tester / 10001; overview page opens,P1,Functional,REQ-08,Fail,BUG-002
+TC-033,Checkout: information,Customer details can be entered (error_user),Logged in as error_user; on checkout information page,"1. Type ""Jane"" / ""Tester"" / ""10001""
+2. Click Continue",Fields show the typed values; overview page opens,P1,Functional,REQ-08,Fail,BUG-006
+TC-034,Checkout: information,Cancel returns to the cart,Logged in as standard_user; on checkout information page,1. Click Cancel,Cart page is shown with items unchanged,P3,Functional,REQ-08,Pass,
+TC-035,Checkout: overview,Overview totals are correct,Logged in as standard_user; Backpack ($29.99) and Bike Light ($9.99) in cart,"1. Complete checkout information
+2. Review totals",Item total $39.98; Tax $3.20 (8%); Total $43.18,P1,Functional,REQ-09,Pass,
+TC-036,Checkout: overview,Cancel on overview returns to products and keeps the cart,Logged in as standard_user; on overview page,1. Click Cancel,Product list is shown; cart badge unchanged,P3,Functional,REQ-09,Pass,
+TC-037,Checkout: complete,Finish completes the order,Logged in as standard_user; on overview page,1. Click Finish,"""Thank you for your order!"" is shown; cart badge cleared",P1,Functional,REQ-10,Pass,
+TC-038,Checkout: complete,Finish completes the order (error_user),Logged in as error_user; on overview page,1. Click Finish,"""Thank you for your order!"" is shown",P1,Functional,REQ-10,Fail,BUG-001
+TC-039,Menu,Reset App State clears the cart,Logged in as standard_user; Backpack in cart,"1. Open menu
+2. Click ""Reset App State""","Badge cleared and Backpack button shows ""Add to cart""",P3,Functional,REQ-11,Fail,BUG-010
+TC-040,Menu,Logout ends the session,Logged in as standard_user,"1. Open menu
+2. Click Logout
+3. Press browser Back",Login page is shown; product list is not accessible,P1,Security,REQ-11,Pass,

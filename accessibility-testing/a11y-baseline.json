@@ -1,0 +1,25 @@
+{
+  "description": "Known serious/critical violations on third-party demo pages we cannot fix. They are still reported, but they do not fail the build; any NEW serious/critical violation does. Run with A11Y_STRICT=true to ignore this file.",
+  "accepted": [
+    {
+      "page": "the-internet/checkboxes",
+      "rule": "label",
+      "reason": "Checkboxes have no <label>; reported in AUDIT_REPORT.md finding A-2."
+    },
+    {
+      "page": "the-internet/dropdown",
+      "rule": "select-name",
+      "reason": "Select has no accessible name; reported in AUDIT_REPORT.md finding A-2."
+    },
+    {
+      "page": "the-internet/dynamic-controls",
+      "rule": "label",
+      "reason": "Checkbox and text input have no label; reported in AUDIT_REPORT.md finding A-2."
+    },
+    {
+      "page": "the-internet/inputs",
+      "rule": "label",
+      "reason": "Number input has no label; reported in AUDIT_REPORT.md finding A-2."
+    }
+  ]
+}

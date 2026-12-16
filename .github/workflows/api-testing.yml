@@ -1,0 +1,74 @@
+name: API Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'api-testing/**'
+      - '.github/workflows/api-testing.yml'
+  pull_request:
+    paths:
+      - 'api-testing/**'
+      - '.github/workflows/api-testing.yml'
+  schedule:
+    # Daily run catches changes in the public API, not just in our code
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: api-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: api-testing
+
+jobs:
+  test:
+    name: Lint & API tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # restful-booker's practice credentials are public; repository secrets override them if set.
+      API_BASE_URL: ${{ vars.API_BASE_URL || 'https://restful-booker.herokuapp.com' }}
+      API_USERNAME: ${{ secrets.API_USERNAME || 'admin' }}
+      API_PASSWORD: ${{ secrets.API_PASSWORD || 'password123' }}
+      RESPONSE_TIME_THRESHOLD_MS: 3000
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api-testing/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint, format check & typecheck
+        run: |
+          npm run lint
+          npm run format:check
+          npm run typecheck
+
+      - name: Run Playwright API tests
+        run: npx playwright test
+
+      - name: Run Postman collection (Newman)
+        if: ${{ !cancelled() }}
+        run: npm run newman
+
+      - name: Upload reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-test-reports
+          path: |
+            api-testing/reports/html
+            api-testing/reports/junit.xml
+            api-testing/reports/newman
+          retention-days: 14

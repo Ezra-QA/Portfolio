@@ -1,0 +1,109 @@
+name: UI Automation (Playwright)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ui-automation-playwright/**'
+      - '.github/workflows/ui-automation-playwright.yml'
+  pull_request:
+    paths:
+      - 'ui-automation-playwright/**'
+      - '.github/workflows/ui-automation-playwright.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ui-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: ui-automation-playwright
+
+jobs:
+  test:
+    name: Lint & test (all browsers)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # saucedemo's demo credentials are public; repository secrets override them if set.
+      BASE_URL: ${{ vars.BASE_URL || 'https://www.saucedemo.com' }}
+      STANDARD_USER: ${{ secrets.STANDARD_USER || 'standard_user' }}
+      LOCKED_OUT_USER: ${{ secrets.LOCKED_OUT_USER || 'locked_out_user' }}
+      SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD || 'secret_sauce' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ui-automation-playwright/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint, format check & typecheck
+        run: |
+          npm run lint
+          npm run format:check
+          npm run typecheck
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Run tests
+        run: npx playwright test
+
+      - name: Generate Allure report
+        if: ${{ !cancelled() }}
+        run: npx allure generate reports/allure-results
+
+      - name: Upload Playwright HTML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-html-report
+          path: ui-automation-playwright/reports/html
+          retention-days: 14
+
+      - name: Upload Allure report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: ui-automation-playwright/reports/allure-report
+          retention-days: 14
+
+      - name: Upload failure artifacts (screenshots, videos, traces)
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: ui-automation-playwright/reports/test-results
+          retention-days: 7
+
+      - name: Prepare GitHub Pages artifact
+        if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ui-automation-playwright/reports/html
+
+  deploy-report:
+    name: Publish HTML report to GitHub Pages
+    needs: test
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

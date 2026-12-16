@@ -1,0 +1,73 @@
+name: Accessibility Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'accessibility-testing/**'
+      - '.github/workflows/accessibility-testing.yml'
+  pull_request:
+    paths:
+      - 'accessibility-testing/**'
+      - '.github/workflows/accessibility-testing.yml'
+  schedule:
+    # Weekly run catches changes on the third-party sites
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: a11y-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: accessibility-testing
+
+jobs:
+  audit:
+    name: axe scans & keyboard checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: accessibility-testing/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint, format check & typecheck
+        run: |
+          npm run lint
+          npm run format:check
+          npm run typecheck
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run axe scans and keyboard checks
+        run: npx playwright test
+
+      - name: Generate Markdown report
+        if: ${{ !cancelled() }}
+        run: |
+          npm run report
+          cat reports/axe-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: accessibility-reports
+          path: |
+            accessibility-testing/reports/axe-results
+            accessibility-testing/reports/axe-report.md
+            accessibility-testing/reports/html
+          retention-days: 14

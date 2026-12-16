@@ -1,0 +1,11 @@
+{
+  "name": "performance-testing",
+  "private": true,
+  "description": "k6 performance tests for restful-booker. Requires the k6 binary (https://grafana.com/docs/k6/latest/set-up/install-k6/).",
+  "license": "MIT",
+  "scripts": {
+    "smoke": "k6 run scenarios/smoke.js",
+    "load": "K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=results/load-dashboard.html k6 run scenarios/load.js",
+    "spike": "K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=results/spike-dashboard.html k6 run scenarios/spike.js"
+  }
+}

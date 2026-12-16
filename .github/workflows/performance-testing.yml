@@ -1,0 +1,66 @@
+name: Performance Tests (k6)
+
+# Manual trigger only: this API is a shared public practice service,
+# so load is never generated automatically on push or PR.
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: 'Scenario to run'
+        type: choice
+        options: [smoke, load, spike]
+        default: smoke
+
+permissions:
+  contents: read
+
+# Never run two load tests at the same time
+concurrency:
+  group: performance-tests
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: performance-testing
+
+jobs:
+  k6:
+    name: k6 ${{ inputs.scenario }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      API_USERNAME: ${{ secrets.API_USERNAME || 'admin' }}
+      API_PASSWORD: ${{ secrets.API_PASSWORD || 'password123' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run ${{ inputs.scenario }} test
+        env:
+          K6_WEB_DASHBOARD: ${{ inputs.scenario != 'smoke' }}
+          K6_WEB_DASHBOARD_EXPORT: results/${{ inputs.scenario }}-dashboard.html
+        run: |
+          # pipefail keeps k6's exit code (99 = thresholds failed) despite the tee
+          set -o pipefail
+          mkdir -p results
+          k6 run scenarios/${{ inputs.scenario }}.js | tee results/${{ inputs.scenario }}-stdout.txt
+
+      - name: Add summary to the job page
+        if: ${{ !cancelled() }}
+        run: |
+          {
+            echo '## k6 ${{ inputs.scenario }} results'
+            echo '```'
+            sed -n '/=== ${{ inputs.scenario }}/,$p' results/${{ inputs.scenario }}-stdout.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-${{ inputs.scenario }}-report
+          path: performance-testing/results
+          retention-days: 30

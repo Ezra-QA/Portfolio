@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>k6 spike report</title>
+<style>
+:root{--bg:#fff;--fg:#1d2433;--muted:#5b6477;--line:#e3e6ec;--ok:#1a7f37;--bad:#cf222e;--card:#f6f8fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9aa4b2;--line:#30363d;--ok:#3fb950;--bad:#f85149;--card:#161b22}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px}
+h1{margin:0 0 4px;font-size:24px} h2{font-size:18px;margin:28px 0 8px} p.meta{color:var(--muted);margin:0}
+.verdict{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;font-weight:600;color:#fff;background:var(--ok)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.card b{display:block;font-size:22px;font-variant-numeric:tabular-nums} .card span{color:var(--muted);font-size:13px}
+.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap} th{color:var(--muted);font-weight:600}
+.ok{color:var(--ok);font-weight:600} .bad{color:var(--bad);font-weight:600}
+</style></head><body><main>
+<h1>k6 spike test — restful-booker</h1>
+<p class="meta">2026-12-16T10:21:08.470Z · k6 handleSummary report</p>
+<span class="verdict">All thresholds passed</span>
+<div class="cards">
+<div class="card"><b>781</b><span>requests (6.9/s)</span></div>
+<div class="card"><b>0.51%</b><span>failed requests</span></div>
+<div class="card"><b>289 ms</b><span>p95 latency</span></div>
+<div class="card"><b>211 ms</b><span>median latency</span></div>
+<div class="card"><b>20</b><span>max VUs</span></div>
+</div>
+<h2>Thresholds</h2><div class="scroll"><table><tr><th>Metric</th><th>Rule</th><th>Result</th></tr>
+<tr><td>http_req_duration</td><td>p(95)&lt;2500</td><td><span class="ok">pass</span></td></tr>
+<tr><td>http_req_duration</td><td>p(99)&lt;5000</td><td><span class="ok">pass</span></td></tr>
+<tr><td>http_req_duration{name:GET /booking?firstname}</td><td>p(95)&lt;2500</td><td><span class="ok">pass</span></td></tr>
+<tr><td>http_req_duration{name:POST /booking}</td><td>p(95)&lt;2500</td><td><span class="ok">pass</span></td></tr>
+<tr><td>checks</td><td>rate&gt;0.99</td><td><span class="ok">pass</span></td></tr>
+<tr><td>http_req_duration{name:PATCH /booking/:id}</td><td>p(95)&lt;2500</td><td><span class="ok">pass</span></td></tr>
+<tr><td>http_req_duration{name:DELETE /booking/:id}</td><td>p(95)&lt;2500</td><td><span class="ok">pass</span></td></tr>
+<tr><td>http_req_failed</td><td>rate&lt;0.02</td><td><span class="ok">pass</span></td></tr>
+<tr><td>http_req_duration{name:GET /booking/:id}</td><td>p(95)&lt;2500</td><td><span class="ok">pass</span></td></tr>
+</table></div>
+<h2>Latency by endpoint</h2><div class="scroll"><table><tr><th>Endpoint</th><th>avg</th><th>median</th><th>p95</th><th>p99</th><th>max</th></tr>
+<tr><td><b>All requests</b></td><td>240 ms</td><td>211 ms</td><td>289 ms</td><td>298 ms</td><td>4256 ms</td></tr>
+<tr><td>GET /booking?firstname</td><td>232 ms</td><td>211 ms</td><td>289 ms</td><td>297 ms</td><td>298 ms</td></tr>
+<tr><td>POST /booking</td><td>284 ms</td><td>217 ms</td><td>289 ms</td><td>2087 ms</td><td>4256 ms</td></tr>
+<tr><td>GET /booking/:id</td><td>233 ms</td><td>215 ms</td><td>288 ms</td><td>297 ms</td><td>298 ms</td></tr>
+<tr><td>PATCH /booking/:id</td><td>231 ms</td><td>211 ms</td><td>292 ms</td><td>297 ms</td><td>298 ms</td></tr>
+<tr><td>DELETE /booking/:id</td><td>220 ms</td><td>210 ms</td><td>287 ms</td><td>296 ms</td><td>297 ms</td></tr>
+</table></div>
+<h2>Checks</h2><div class="scroll"><table><tr><th>Check</th><th>Passed</th><th>Failed</th></tr>
+<tr><td>search: status 200</td><td>156</td><td><span class="">0</span></td></tr>
+<tr><td>create: status 200</td><td>156</td><td><span class="">0</span></td></tr>
+<tr><td>create: returns bookingid</td><td>156</td><td><span class="">0</span></td></tr>
+<tr><td>read: status 200</td><td>156</td><td><span class="">0</span></td></tr>
+<tr><td>update: status 200</td><td>154</td><td><span class="bad">2</span></td></tr>
+<tr><td>delete: status 201</td><td>154</td><td><span class="bad">2</span></td></tr>
+</table></div>
+</main></body></html>
